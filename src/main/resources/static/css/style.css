@@ -1,0 +1,475 @@
+
+
+:root {
+    --couleur-creme: #F8F3EE;
+    --couleur-prune: #54233F;
+    --couleur-prune-fonce: #3D192D;
+    --couleur-or: #C49A42;
+    --couleur-blanc: #FFFFFF;
+    --couleur-texte: #352D33;
+    --couleur-bordure: #E5D9DF;
+}
+
+/* Style général de HoronCouture */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--couleur-creme);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+}
+
+
+
+header {
+    background: linear-gradient(
+        135deg,
+        var(--couleur-prune-fonce),
+        var(--couleur-prune)
+    );
+    color: var(--couleur-blanc);
+    padding: 35px 20px;
+    text-align: center;
+}
+
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(50, 25, 70, 0.08);
+}
+
+
+h2 {
+    color: var(--couleur-prune);
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+h3 {
+    color: var(--couleur-prune);
+    margin-top: 24px;
+}
+
+
+p {
+    margin-top: 8px;
+}
+
+/* Formulaires */
+
+form {
+    max-width: 600px;
+}
+
+form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d6c9df;
+    border-radius: 8px;
+    background: #fff;
+    color: #292536;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #b889d0;
+    border-color: #6c3483;
+}
+
+
+button {
+    margin-top: 14px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--couleur-prune);
+    color: var(--couleur-blanc);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background: var(--couleur-prune-fonce);
+}
+
+/* Tableau des clients */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e8e0ed;
+    text-align: left;
+}
+
+th {
+    background: var(--couleur-prune);
+    color: var(--couleur-blanc);
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f4fb;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* Centrer les titres des sections */
+.titre-centre {
+    text-align: center;
+}
+
+section h2 {
+    text-align: center;
+}
+
+
+/* Style du lien Retour à l'accueil */
+
+.button-link {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: var(--couleur-prune);
+    color: var(--couleur-blanc);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.button-link:hover {
+    background-color: var(--couleur-prune-fonce);
+}
+
+
+.button-link:hover {
+    background-color: #51266d;
+}
+
+
+/* Ajuster la taille de la photo d'accueil */
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto;
+}
+
+
+/* Corriger le débordement du tableau des mesures */
+#zone-fiches {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#zone-fiches table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+#zone-fiches th,
+#zone-fiches td {
+    padding: 10px 8px;
+    overflow-wrap: break-word;
+}
+
+/* Garder les actions lisibles */
+#zone-fiches td:last-child {
+    min-width: 130px;
+}
+
+#zone-fiches td:last-child .button-link {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+
+/* Affichage de la liste des commandes */
+#zone-commandes {
+    display: none;
+}
+
+.commandes-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.commandes-entete h2 {
+    margin-bottom: 0;
+}
+
+
+/* Harmonisation de la page des paiements */
+
+.paiements-page {
+    max-width: 1100px;
+}
+
+.paiements-page > h1 {
+    color: #51266d;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.paiements-page section {
+    border-top: 4px solid #6c3483;
+}
+
+.paiements-page form {
+    max-width: 100%;
+}
+
+.paiements-page button {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.paiements-page .message-succes {
+    padding: 12px 16px;
+    background: #e8f6ec;
+    color: #216e39;
+    border-left: 4px solid #2e8b57;
+    border-radius: 8px;
+}
+
+.paiements-page .message-erreur {
+    padding: 12px 16px;
+    background: #fdecec;
+    color: #a12626;
+    border-left: 4px solid #c0392b;
+    border-radius: 8px;
+}
+
+.paiements-tableau {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.paiements-tableau table {
+    min-width: 650px;
+}
+
+.paiements-page .retour-accueil {
+    text-align: center;
+    margin: 25px 0;
+}
+
+@media (max-width: 600px) {
+    .paiements-page > h1 {
+        font-size: 26px;
+    }
+
+    .paiements-page section {
+        padding: 18px;
+    }
+}
+
+/* Respecter l'attribut hidden pour l'historique des paiements */
+.paiements-page #zone-historique-paiements[hidden] {
+    display: none !important;
+}
+
+
+/* Centrer les paragraphes de la page d'accueil */
+.hero p,
+.services p,
+.fonctionnalites p,
+main > section > p {
+    text-align: center;
+}
+
+
+/* Cartes de navigation HoronCouture */
+
+.bouton-navigation {
+    display: block;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5D9DF;
+    border-radius: 14px;
+    color: #54233F;
+    text-decoration: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.bouton-navigation:hover {
+    border-color: #C49A42;
+    box-shadow: 0 4px 12px rgba(84, 35, 63, 0.10);
+    transform: translateY(-2px);
+}
+
+.bouton-navigation .icone {
+    display: block;
+    margin-bottom: 4px;
+    color: #54233F;
+    font-size: 18px;
+}
+
+.bouton-navigation .categorie {
+    display: block;
+    margin-bottom: 4px;
+    color: #6B5C65;
+    font-size: 13px;
+}
+
+.bouton-navigation .titre {
+    display: block;
+    color: #54233F;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Grille des fonctionnalités */
+.boutons-fonctionnalites {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Cartes de navigation */
+.bouton-navigation {
+    display: block;
+    min-width: 0;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E5D9DF;
+    border-radius: 14px;
+    color: #54233F;
+    text-decoration: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.bouton-navigation:hover {
+    border-color: #C49A42;
+    box-shadow: 0 4px 12px rgba(84, 35, 63, 0.10);
+    transform: translateY(-2px);
+}
+
+.bouton-navigation .icone {
+    display: block;
+    margin-bottom: 4px;
+    color: #54233F;
+    font-size: 18px;
+}
+
+.bouton-navigation .categorie {
+    display: block;
+    margin-bottom: 4px;
+    color: #6B5C65;
+    font-size: 13px;
+}
+
+.bouton-navigation .titre {
+    display: block;
+    color: #54233F;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 600px) {
+    .boutons-fonctionnalites {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Message de confirmation des formulaires */
+.message-succes {
+    margin-top: 20px;
+    margin-bottom: 0;
+    padding: 12px 16px;
+    background: #F0F7F0;
+    color: #28643B;
+    border-left: 4px solid #438653;
+    border-radius: 8px;
+    font-weight: 600;
+}

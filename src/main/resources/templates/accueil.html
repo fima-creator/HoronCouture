@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>HoronCouture</h1>
+        <p>Votre atelier de couture, mieux organisé</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Bienvenue chez HoronCouture</h2>
+                <p>
+                    Gérez simplement les clients de votre atelier
+                    et préparez-vous à organiser vos activités de couture.
+                </p>
+            </div>
+
+            <div class="hero-image">
+               
+<img
+    src="/images/ahc.png"
+    alt="Bienvenue chez HoronCouture, atelier professionnel de couture"
+    style="width: 700px; height: 250px; object-fit: cover; max-width: 100%; display: block; margin: 0 auto;">
+
+            </div>
+       
+        </section>
+
+        
+        <!-- Section des services de l'atelier -->
+        <section class="services">
+            <h2>Nos services</h2>
+            <p>Découvrez les services proposés par notre atelier de couture.</p>
+
+            <div class="liste-services">
+                <article>
+                    <h3>Couture sur mesure</h3>
+                    <h4>Confection de vêtements selon les besoins et les mesures du client.</h4>
+                </article>
+
+                <article>
+                    <h3>Retouches et réparations</h3>
+                    <h4>Ajustement, réparation et modification des vêtements.</h4>
+                </article>
+
+                <article>
+                    <h3>Prise de mesures</h3>
+                    <h4>Prise et conservation des mesures des clients.</h4>
+                </article>
+
+                <article>
+                    <h3>Confection de tenues traditionnelles</h3>
+                    <h4>Réalisation de boubous, bazins et autres tenues traditionnelles.</h4>
+                </article>
+
+                <article>
+                    <h3>Confection de tenues modernes</h3>
+                    <h4>Création de robes, chemises, pantalons et autres vêtements.</h4>
+                </article>
+
+                <article>
+                    <h3>Commandes et suivi</h3>
+                    <h4>Enregistrement des commandes et suivi de leur avancement.</h4>
+                </article>
+            </div>
+        </section>
+
+
+       
+<!-- Section des fonctionnalités -->
+<section class="fonctionnalites">
+    <h2>Nos fonctionnalités</h2>
+    <p>Choisissez une fonctionnalité pour gérer votre atelier.</p>
+
+    <div class="boutons-fonctionnalites">
+
+        <a class="bouton-navigation" th:href="@{/clients}">
+            <span class="icone">♙</span>
+            <span class="categorie">Clients</span>
+            <span class="titre">Gestion des clients</span>
+        </a>
+
+        <a class="bouton-navigation" th:href="@{/mesures}">
+            <span class="icone">✂</span>
+            <span class="categorie">Atelier</span>
+            <span class="titre">Gestion des mesures</span>
+        </a>
+
+        <a class="bouton-navigation" th:href="@{/commandes}">
+            <span class="icone">✂</span>
+            <span class="categorie">Atelier</span>
+            <span class="titre">Gestion des commandes</span>
+        </a>
+
+        <a class="bouton-navigation" th:href="@{/paiements}">
+            <span class="icone">◆</span>
+            <span class="categorie">Gestion financière</span>
+            <span class="titre">Gestion des paiements</span>
+        </a>
+
+    </div>
+</section>
+
+
+        <section>
+            <h2>Votre atelier en un seul endroit</h2>
+
+            <p>
+                Retrouvez les informations de vos clients et
+                préparez progressivement la gestion des mesures,
+                des commandes et des paiements.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>HoronCouture - Gestion simplifiée de votre atelier</p>
+    </footer>
+</body>
+</html>

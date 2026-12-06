@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de mensurations - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main>
+    <header>
+        <h1>HoronCouture</h1>
+        <p>Gestion de votre atelier de couture</p>
+    </header>
+
+    <section>
+        <h2>Enregistrer une fiche de mensurations</h2>
+
+        <form th:action="@{/mesures/enregistrer}"
+              th:object="${mesure}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label for="clientId">Client</label>
+            <select id="clientId" name="clientId" required>
+                <option value="">-- Choisir un client --</option>
+                <option th:each="client : ${clients}"
+                        th:value="${client.id}"
+                        th:text="${client.nom}"
+                        th:selected="${mesure.client != null and mesure.client.id == client.id}">
+                </option>
+            </select>
+
+            <label for="sexe">Catalogue de mensurations</label>
+            <select id="sexe" th:field="*{sexe}" required>
+                <option value="">-- Choisir --</option>
+                <option value="Homme">Homme</option>
+                <option value="Femme">Femme</option>
+            </select>
+
+            <label for="typeVetement">Type de vêtement</label>
+            <input type="text" id="typeVetement"
+                   th:field="*{typeVetement}" required>
+
+            <h3>Mensurations (cm)</h3>
+
+            <!-- Valeurs existantes de la fiche -->
+            <div id="valeurs-existantes" hidden>
+                <span th:each="valeur : ${mesure.valeurs}"
+                      th:attr="data-nom=${valeur.nomMesure},
+                               data-valeur=${valeur.valeurCm}">
+                </span>
+            </div>
+
+            <div id="champs-mensurations">
+                <p>Choisissez Homme ou Femme pour afficher les mensurations.</p>
+            </div>
+
+            <p th:if="${message}"
+               th:text="${message}"
+               class="message-succes"></p>
+
+            <button type="submit">Enregistrer les mensurations</button>
+        </form>
+
+        <p>
+            <a class="button-link" th:href="@{/mesures}">
+                Retour à la liste des mesures
+            </a>
+        </p>
+    </section>
+</main>
+
+<script>
+    const catalogues = {
+        Homme: [
+            "Épaule",
+            "Longueur boubou",
+            "Longueur chemise",
+            "Longueur de manche courte",
+            "Longueur manche longue",
+            "Longueur pantalon",
+            "Tour de cou",
+            "Tour de cuisse",
+            "Tour de fesse",
+            "Tour de manche courte",
+            "Tour de manche longue",
+            "Tour de poitrine",
+            "Tour de taille"
+        ],
+        Femme: [
+            "Épaule",
+            "Longueur chemisier",
+            "Longueur de jupe courte",
+            "Longueur de jupe longue",
+            "Longueur de manche courte",
+            "Longueur de manche longue",
+            "Longueur de taille",
+            "Tour de fesse",
+            "Tour de poitrine",
+            "Tour de taille"
+        ]
+    };
+
+    const sexe = document.getElementById("sexe");
+    const zone = document.getElementById("champs-mensurations");
+    const zoneExistante = document.getElementById("valeurs-existantes");
+
+    const valeursExistantes = new Map();
+
+    zoneExistante.querySelectorAll("span").forEach(element => {
+        const nom = element.dataset.nom;
+        const valeur = element.dataset.valeur;
+
+        if (nom && valeur !== undefined && valeur !== "") {
+            valeursExistantes.set(nom, valeur);
+        }
+    });
+
+    function afficherMensurations() {
+        const catalogue = catalogues[sexe.value];
+
+        zone.replaceChildren();
+
+        if (!catalogue) {
+            zone.textContent =
+                "Choisissez Homme ou Femme pour afficher les mensurations.";
+            return;
+        }
+
+        catalogue.forEach((nom, index) => {
+            const groupe = document.createElement("div");
+            const label = document.createElement("label");
+            const nomChamp = document.createElement("input");
+            const valeurChamp = document.createElement("input");
+
+            label.htmlFor = "valeur-" + index;
+            label.textContent = nom + " (cm)";
+
+            nomChamp.type = "hidden";
+            nomChamp.name = "valeurs[" + index + "].nomMesure";
+            nomChamp.value = nom;
+
+            valeurChamp.type = "number";
+            valeurChamp.id = "valeur-" + index;
+            valeurChamp.name = "valeurs[" + index + "].valeurCm";
+            valeurChamp.min = "0";
+            valeurChamp.step = "0.1";
+            valeurChamp.required = true;
+
+            if (valeursExistantes.has(nom)) {
+                valeurChamp.value = valeursExistantes.get(nom);
+            }
+
+            groupe.append(label, nomChamp, valeurChamp);
+            zone.appendChild(groupe);
+        });
+    }
+
+    sexe.addEventListener("change", afficherMensurations);
+    afficherMensurations();
+</script>
+</body>
+</html>

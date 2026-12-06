@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des commandes - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Gestion des commandes</h1>
+        <p>Suivez les commandes et les livraisons de votre atelier.</p>
+    </header>
+
+    <main>
+
+       
+
+        <section>
+            <h2>Nouvelle commande</h2>
+
+            <form th:action="@{/commandes/ajouter}" method="post">
+
+                <label for="nomClient">Nom du client :</label>
+                <input type="text" id="nomClient" name="nomClient" required>
+
+                <label for="typeVetement">Type de vêtement :</label>
+                <input type="text" id="typeVetement" name="typeVetement" required>
+
+                <label for="prix">Prix (FCFA) :</label>
+                <input type="number" id="prix" name="prix" min="0" step="1" required>
+
+                <label for="dateCommande">Date de commande :</label>
+                <input type="date" id="dateCommande" name="dateCommande" required>
+
+                <label for="dateLivraison">Date de livraison :</label>
+                <input type="date" id="dateLivraison" name="dateLivraison" required>
+
+                
+<p th:if="${message}"
+   th:text="${message}"
+   class="message-succes">
+</p>
+
+<button type="submit">Ajouter le commande</button>
+                
+            </form>
+        </section>
+
+        <section>
+           
+<div class="commandes-entete">
+    <h2>Liste des commandes</h2>
+
+    <button type="button"
+            id="bouton-commandes"
+            onclick="afficherCommandes()">
+        Afficher les commandes
+    </button>
+</div>
+
+
+            <div id="zone-commandes">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Vêtement</th>
+                            <th>Prix (FCFA)</th>
+                            <th>Date de commande</th>
+                            <th>Date de livraison</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="commande : ${commandes}">
+                            <td th:text="${commande.id}"></td>
+                            <td th:text="${commande.nomClient}"></td>
+                            <td th:text="${commande.typeVetement}"></td>
+                            <td th:text="${commande.prix}"></td>
+                            <td th:text="${commande.dateCommande}"></td>
+                            <td th:text="${commande.dateLivraison}"></td>
+                            <td th:text="${commande.statut}"></td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(commandes)}">
+                            <td colspan="7">Aucune commande enregistrée.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p>
+            <a class="button-link" th:href="@{/}">Retour à l'accueil</a>
+        </p>
+
+    </main>
+    
+<script>
+    function afficherCommandes() {
+        const zone = document.getElementById("zone-commandes");
+        const bouton = document.getElementById("bouton-commandes");
+
+        if (zone.style.display === "none" || zone.style.display === "") {
+            zone.style.display = "block";
+            bouton.textContent = "Masquer les commandes";
+        } else {
+            zone.style.display = "none";
+            bouton.textContent = "Afficher les commandes";
+        }
+    }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des paiements - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="entete-paiements">
+    <h1>Gestion des paiements</h1>
+    <p>Suivez les règlements et les paiements des commandes</p>
+</header>
+
+<main class="container paiements-page">
+
+<p class="message-erreur"
+   th:if="${erreur}"
+   th:text="${erreur}"></p>
+
+        <section>
+
+            <form th:action="@{/paiements/ajouter}" method="post">
+
+                <label for="commandeId">Commande :</label>
+                <select id="commandeId" name="commandeId" required>
+                    <option value="">-- Choisir une commande --</option>
+                    <option th:each="commande : ${commandes}"
+                            th:value="${commande.id}"
+                            th:text="${commande.nomClient + ' - ' + commande.typeVetement + ' - ' + commande.prix + ' FCFA'}">
+                    </option>
+                </select>
+
+                <label for="montant">Montant payé (FCFA) :</label>
+                <input type="number" id="montant" name="montant"
+                       min="1" step="1" required>
+
+                <label for="datePaiement">Date du paiement :</label>
+                <input type="date" id="datePaiement" name="datePaiement"
+                       required>
+
+                <label for="modePaiement">Mode de paiement :</label>
+                <select id="modePaiement" name="modePaiement" required>
+                    <option value="">-- Choisir un mode --</option>
+                    <option value="Espèces">Espèces</option>
+                </select>
+
+                
+<p th:if="${message}"
+   th:text="${message}"
+   class="message-succes">
+</p>
+
+<button type="submit">Ajouter le client</button>
+
+            </form>
+        </section>
+
+        
+<section>
+    <div class="commandes-entete">
+        <h2>Historique des paiements</h2>
+
+        <button type="button"
+                id="boutonHistoriquePaiements"
+                aria-expanded="false"
+                aria-controls="zone-historique-paiements">
+            Afficher l'historique des paiements
+        </button>
+    </div>
+     <section>
+    <div class="paiements-tableau"
+         id="zone-historique-paiements"
+         hidden>
+
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Commande</th>
+                        <th>Montant (FCFA)</th>
+                        <th>Date</th>
+                        <th>Mode de paiement</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="paiement : ${paiements}">
+                        <td th:text="${paiement.id}"></td>
+                        <td th:text="${paiement.commandeId}"></td>
+                        <td th:text="${paiement.montant}"></td>
+                        <td th:text="${paiement.datePaiement}"></td>
+                        <td th:text="${paiement.modePaiement}"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(paiements)}">
+                        <td colspan="5">Aucun paiement enregistré.</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <p class="retour-accueil">
+    <a class="button-link" th:href="@{/}">Retour à l'accueil</a>
+</p>
+    </main>
+
+    
+<script>
+    const boutonHistorique =
+        document.getElementById('boutonHistoriquePaiements');
+
+    const zoneHistorique =
+        document.getElementById('zone-historique-paiements');
+
+    boutonHistorique.addEventListener('click', function () {
+        const historiqueVisible = !zoneHistorique.hidden;
+
+        zoneHistorique.hidden = historiqueVisible;
+        boutonHistorique.setAttribute(
+            'aria-expanded',
+            String(!historiqueVisible)
+        );
+
+        boutonHistorique.textContent = historiqueVisible
+            ? "Afficher l'historique des paiements"
+            : "Masquer l'historique des paiements";
+    });
+</script>
+
+
+</body>
+</html>
