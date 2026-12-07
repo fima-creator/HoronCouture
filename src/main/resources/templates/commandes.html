@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -9,113 +8,171 @@
 </head>
 <body>
 
-    <header>
-        <h1>Gestion des commandes</h1>
-        <p>Suivez les commandes et les livraisons de votre atelier.</p>
-    </header>
+    <header th:replace="~{fragments :: entete('Gestion des commandes', 'Suivez les commandes et les livraisons de votre atelier')}"></header>
 
     <main>
 
-       
+        <div th:replace="~{fragments :: messages}"></div>
 
         <section>
             <h2>Nouvelle commande</h2>
 
             <form th:action="@{/commandes/ajouter}" method="post">
 
-                <label for="nomClient">Nom du client :</label>
-                <input type="text" id="nomClient" name="nomClient" required>
+                <label for="clientId">Client :</label>
+                <select id="clientId" name="clientId" required>
+                    <option value="">-- Choisir un client --</option>
+                    <option th:each="client : ${clients}"
+                            th:value="${client.id}"
+                            th:text="${client.nom + ' - ' + client.telephone}"
+                            th:selected="${clientIdChoisi != null and clientIdChoisi == client.id}">
+                    </option>
+                </select>
+                <p class="aide">
+                    Le client n'est pas dans la liste ?
+                    <a th:href="@{/clients}">Ajoutez-le d'abord</a>.
+                </p>
 
                 <label for="typeVetement">Type de vêtement :</label>
-                <input type="text" id="typeVetement" name="typeVetement" required>
+                <input type="text" id="typeVetement" name="typeVetement" list="types-vetements"
+                       maxlength="100" placeholder="Exemple : Boubou" required>
+                <datalist id="types-vetements">
+                    <option value="Boubou"></option>
+                    <option value="Robe"></option>
+                    <option value="Chemise"></option>
+                    <option value="Pantalon"></option>
+                    <option value="Jupe"></option>
+                    <option value="Ensemble"></option>
+                    <option value="Costume"></option>
+                    <option value="Tenue de mariage"></option>
+                </datalist>
 
                 <label for="prix">Prix (FCFA) :</label>
-                <input type="number" id="prix" name="prix" min="0" step="1" required>
+                <input type="number" id="prix" name="prix" min="1" step="1" required>
 
                 <label for="dateCommande">Date de commande :</label>
-                <input type="date" id="dateCommande" name="dateCommande" required>
+                <input type="date" id="dateCommande" name="dateCommande"
+                       th:value="${aujourdhui}" required>
 
                 <label for="dateLivraison">Date de livraison :</label>
                 <input type="date" id="dateLivraison" name="dateLivraison" required>
 
-                
-<p th:if="${message}"
-   th:text="${message}"
-   class="message-succes">
-</p>
+                <label for="notes">Notes (facultatif) :</label>
+                <textarea id="notes" name="notes" rows="2" maxlength="500"
+                          placeholder="Exemple : tissu apporté par le client, broderie sur le col"></textarea>
 
-<button type="submit">Ajouter le commande</button>
-                
+                <button type="submit">Ajouter la commande</button>
             </form>
         </section>
 
         <section>
-           
-<div class="commandes-entete">
-    <h2>Liste des commandes</h2>
+            <h2>Liste des commandes</h2>
 
-    <button type="button"
-            id="bouton-commandes"
-            onclick="afficherCommandes()">
-        Afficher les commandes
-    </button>
-</div>
+            <form class="recherche" th:action="@{/commandes}" method="get">
+                <label for="statut" class="sr-only">Filtrer par statut</label>
+                <select id="statut" name="statut" onchange="this.form.submit()">
+                    <option value="">Tous les statuts</option>
+                    <option th:each="s : ${statuts}"
+                            th:value="${s.name()}"
+                            th:text="${s.libelle}"
+                            th:selected="${s == statutFiltre}">
+                    </option>
+                </select>
+                <noscript><button type="submit">Filtrer</button></noscript>
+            </form>
 
+            <p class="compteur" th:text="${#lists.size(commandes)} + ' commande(s)'">0 commande(s)</p>
 
-            <div id="zone-commandes">
+            <div class="table-defilante">
                 <table>
                     <thead>
                         <tr>
-                            <th>ID</th>
+                            <th>N°</th>
                             <th>Client</th>
                             <th>Vêtement</th>
-                            <th>Prix (FCFA)</th>
-                            <th>Date de commande</th>
-                            <th>Date de livraison</th>
+                            <th>Prix</th>
+                            <th>Payé</th>
+                            <th>Reste à payer</th>
+                            <th>Livraison</th>
                             <th>Statut</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <tr th:each="commande : ${commandes}">
                             <td th:text="${commande.id}"></td>
-                            <td th:text="${commande.nomClient}"></td>
-                            <td th:text="${commande.typeVetement}"></td>
-                            <td th:text="${commande.prix}"></td>
-                            <td th:text="${commande.dateCommande}"></td>
-                            <td th:text="${commande.dateLivraison}"></td>
-                            <td th:text="${commande.statut}"></td>
+
+                            <td>
+                                <a th:href="@{/clients/{id}(id=${commande.client.id})}"
+                                   th:text="${commande.client.nom}"></a>
+                            </td>
+
+                            <td>
+                                <span th:text="${commande.typeVetement}"></span>
+                                <small class="notes" th:if="${commande.notes != null}"
+                                       th:text="${commande.notes}"></small>
+                            </td>
+
+                            <td class="montant" th:text="${@fmt.fcfa(commande.prix)}"></td>
+                            <td class="montant" th:text="${@fmt.fcfa(commande.totalPaye)}"></td>
+
+                            <td class="montant">
+                                <span th:text="${@fmt.fcfa(commande.resteAPayer)}"></span><br>
+                                <span class="badge"
+                                      th:classappend="'badge-' + ${commande.etatPaiement.code}"
+                                      th:text="${commande.etatPaiement.libelle}"></span>
+                            </td>
+
+                            <td>
+                                <span th:text="${@fmt.date(commande.dateLivraison)}"></span>
+                                <span class="badge badge-retard"
+                                      th:if="${commande.enRetard(aujourdhui)}">En retard</span>
+                            </td>
+
+                            <td>
+                                <form th:action="@{/commandes/{id}/statut(id=${commande.id})}" method="post"
+                                      class="formulaire-ligne">
+                                    <select name="statut" onchange="this.form.submit()"
+                                            aria-label="Changer le statut de la commande">
+                                        <option th:each="s : ${statuts}"
+                                                th:value="${s.name()}"
+                                                th:text="${s.libelle}"
+                                                th:selected="${s == commande.statut}">
+                                        </option>
+                                    </select>
+                                    <noscript><button type="submit" class="petit">OK</button></noscript>
+                                </form>
+                            </td>
+
+                            <td class="actions">
+                                <a class="button-link petit"
+                                   th:if="${commande.resteAPayer > 0 and commande.statut.name() != 'ANNULEE'}"
+                                   th:href="@{/paiements(commandeId=${commande.id})}">Payer</a>
+                                <a class="button-link petit bouton-secondaire"
+                                   th:href="@{/commandes/{id}/modifier(id=${commande.id})}">Modifier</a>
+                                <form th:action="@{/commandes/{id}/supprimer(id=${commande.id})}" method="post"
+                                      class="formulaire-ligne"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette commande ?');">
+                                    <button type="submit" class="bouton-danger petit">Supprimer</button>
+                                </form>
+                            </td>
                         </tr>
 
                         <tr th:if="${#lists.isEmpty(commandes)}">
-                            <td colspan="7">Aucune commande enregistrée.</td>
+                            <td colspan="9">Aucune commande trouvée.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <p>
-            <a class="button-link" th:href="@{/}">Retour à l'accueil</a>
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/}">&larr; Retour à l'accueil</a>
         </p>
-
     </main>
-    
-<script>
-    function afficherCommandes() {
-        const zone = document.getElementById("zone-commandes");
-        const bouton = document.getElementById("bouton-commandes");
 
-        if (zone.style.display === "none" || zone.style.display === "") {
-            zone.style.display = "block";
-            bouton.textContent = "Masquer les commandes";
-        } else {
-            zone.style.display = "none";
-            bouton.textContent = "Afficher les commandes";
-        }
-    }
-</script>
-
+    <footer th:replace="~{fragments :: pied}"></footer>
 
 </body>
 </html>

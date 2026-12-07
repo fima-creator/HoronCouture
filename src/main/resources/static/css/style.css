@@ -1,4 +1,7 @@
-
+/* ==========================================================
+   HoronCouture - Feuille de style
+   Couleurs de l'atelier : prune, or et crème.
+   ========================================================== */
 
 :root {
     --couleur-creme: #F8F3EE;
@@ -7,15 +10,25 @@
     --couleur-or: #C49A42;
     --couleur-blanc: #FFFFFF;
     --couleur-texte: #352D33;
+    --couleur-texte-doux: #6B5C65;
     --couleur-bordure: #E5D9DF;
-}
+    --couleur-ligne-paire: #FAF6F8;
 
-/* Style général de HoronCouture */
+    --couleur-succes: #28643B;
+    --couleur-succes-fond: #F0F7F0;
+    --couleur-succes-bord: #438653;
+
+    --couleur-erreur: #A12626;
+    --couleur-erreur-fond: #FDECEC;
+    --couleur-erreur-bord: #C0392B;
+
+    --couleur-attention: #8A5A00;
+    --couleur-attention-fond: #FFF4D9;
+}
 
 * {
     box-sizing: border-box;
 }
-
 
 body {
     margin: 0;
@@ -25,7 +38,7 @@ body {
     line-height: 1.6;
 }
 
-
+/* ---------- En-tête et menu ---------- */
 
 header {
     background: linear-gradient(
@@ -34,10 +47,9 @@ header {
         var(--couleur-prune)
     );
     color: var(--couleur-blanc);
-    padding: 35px 20px;
+    padding: 30px 20px 18px;
     text-align: center;
 }
-
 
 header h1 {
     margin: 0;
@@ -48,39 +60,90 @@ header p {
     margin: 8px 0 0;
 }
 
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.menu a {
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    color: var(--couleur-blanc);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--couleur-or);
+}
+
+/* ---------- Mise en page ---------- */
+
 main {
     width: 100%;
-    max-width: 1000px;
-    margin: 35px auto;
+    max-width: 1100px;
+    margin: 30px auto;
     padding: 0 20px;
 }
 
 section {
-    background: white;
+    background: var(--couleur-blanc);
     padding: 28px;
     margin-bottom: 24px;
     border-radius: 14px;
     box-shadow: 0 4px 16px rgba(50, 25, 70, 0.08);
 }
 
-
-h2 {
-    color: var(--couleur-prune);
+section h2 {
     margin-top: 0;
     margin-bottom: 16px;
+    color: var(--couleur-prune);
+    text-align: center;
 }
 
 h3 {
-    color: var(--couleur-prune);
     margin-top: 24px;
+    color: var(--couleur-prune);
 }
-
 
 p {
     margin-top: 8px;
 }
 
-/* Formulaires */
+a {
+    color: var(--couleur-prune);
+}
+
+footer {
+    padding: 20px;
+    color: #666;
+    text-align: center;
+}
+
+.retour-accueil {
+    margin: 25px 0;
+    text-align: center;
+}
+
+/* Texte lu seulement par les lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ---------- Formulaires ---------- */
 
 form {
     max-width: 600px;
@@ -99,78 +162,393 @@ textarea {
     display: block;
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid #d6c9df;
+    border: 1px solid var(--couleur-bordure);
     border-radius: 8px;
-    background: #fff;
-    color: #292536;
+    background: var(--couleur-blanc);
+    color: var(--couleur-texte);
     font: inherit;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid #b889d0;
-    border-color: #6c3483;
+    outline: 2px solid var(--couleur-or);
+    border-color: var(--couleur-prune);
 }
 
+.aide {
+    margin: 6px 0 0;
+    color: var(--couleur-texte-doux);
+    font-size: 14px;
+}
 
-button {
-    margin-top: 14px;
-    padding: 8px 14px;
+/* ---------- Boutons ---------- */
+
+button,
+.button-link {
+    display: inline-block;
+    padding: 10px 16px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--couleur-prune);
     color: var(--couleur-blanc);
-    font-size: 12px;
+    font: inherit;
+    font-size: 14px;
     font-weight: bold;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
-button:hover {
+button {
+    margin-top: 14px;
+}
+
+button:hover,
+.button-link:hover {
     background: var(--couleur-prune-fonce);
 }
 
-/* Tableau des clients */
+.bouton-secondaire {
+    background: var(--couleur-texte-doux);
+}
+
+.bouton-secondaire:hover {
+    background: #4F4249;
+}
+
+.bouton-danger {
+    background: var(--couleur-erreur);
+}
+
+.bouton-danger:hover {
+    background: #7E1B1B;
+}
+
+.petit {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* ---------- Tableaux ---------- */
+
+.table-defilante {
+    width: 100%;
+    overflow-x: auto;
+}
 
 table {
     width: 100%;
+    margin-top: 12px;
     border-collapse: collapse;
-    margin-top: 18px;
-    background: white;
+    background: var(--couleur-blanc);
 }
 
 th,
 td {
-    padding: 12px;
-    border-bottom: 1px solid #e8e0ed;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--couleur-bordure);
     text-align: left;
+    vertical-align: top;
 }
 
 th {
     background: var(--couleur-prune);
     color: var(--couleur-blanc);
+    white-space: nowrap;
 }
 
 tbody tr:nth-child(even) {
-    background: #f8f4fb;
+    background: var(--couleur-ligne-paire);
 }
 
-footer {
+td.montant {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.compteur {
+    margin: 4px 0 0;
+    color: var(--couleur-texte-doux);
+    font-size: 14px;
     text-align: center;
-    padding: 20px;
-    color: #666;
 }
 
-/* Adaptation aux petits écrans */
+/* Boutons rangés dans une cellule ou sous un titre */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions-centre {
+    justify-content: center;
+    margin-top: 16px;
+}
+
+td.actions {
+    display: table-cell;
+    white-space: nowrap;
+}
+
+td.actions > * {
+    margin: 2px 4px 2px 0;
+}
+
+.formulaire-ligne {
+    display: inline-block;
+    max-width: none;
+}
+
+.formulaire-ligne button {
+    margin-top: 0;
+}
+
+.formulaire-ligne select {
+    padding: 6px 8px;
+    font-size: 14px;
+}
+
+.notes {
+    display: block;
+    color: var(--couleur-texte-doux);
+    font-size: 12px;
+}
+
+.liste-mesures {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+}
+
+/* Recherche et filtres */
+.recherche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.recherche input,
+.recherche select {
+    flex: 1 1 220px;
+    width: auto;
+}
+
+.recherche button {
+    margin-top: 0;
+}
+
+/* ---------- Étiquettes de couleur ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--couleur-bordure);
+    color: var(--couleur-texte);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-non-paye {
+    background: var(--couleur-erreur-fond);
+    color: var(--couleur-erreur);
+}
+
+.badge-partiel {
+    background: var(--couleur-attention-fond);
+    color: var(--couleur-attention);
+}
+
+.badge-paye {
+    background: var(--couleur-succes-fond);
+    color: var(--couleur-succes);
+}
+
+.badge-retard {
+    background: var(--couleur-erreur);
+    color: var(--couleur-blanc);
+}
+
+/* ---------- Messages ---------- */
+
+.message-succes,
+.message-erreur {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-left: 4px solid;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.message-succes {
+    background: var(--couleur-succes-fond);
+    color: var(--couleur-succes);
+    border-color: var(--couleur-succes-bord);
+}
+
+.message-erreur {
+    background: var(--couleur-erreur-fond);
+    color: var(--couleur-erreur);
+    border-color: var(--couleur-erreur-bord);
+}
+
+.code-erreur {
+    color: var(--couleur-texte-doux);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Fiche client ---------- */
+
+.info-client {
+    text-align: center;
+}
+
+.resume {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.carte-resume {
+    padding: 16px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.carte-resume .valeur {
+    display: block;
+    color: var(--couleur-prune);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.carte-resume .titre-carte {
+    display: block;
+    margin-top: 4px;
+    color: var(--couleur-texte-doux);
+    font-size: 13px;
+}
+
+.carte-alerte {
+    border-color: var(--couleur-erreur-bord);
+    background: var(--couleur-erreur-fond);
+}
+
+.carte-alerte .valeur {
+    color: var(--couleur-erreur);
+}
+
+/* ---------- Page d'accueil ---------- */
+
+main > section > p,
+.hero p,
+.services p,
+.fonctionnalites p {
+    text-align: center;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: 250px;
+    margin: 0 auto;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.boutons-fonctionnalites {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.bouton-navigation {
+    display: block;
+    min-width: 0;
+    padding: 14px;
+    background: var(--couleur-blanc);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 14px;
+    color: var(--couleur-prune);
+    text-decoration: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.bouton-navigation:hover {
+    border-color: var(--couleur-or);
+    box-shadow: 0 4px 12px rgba(84, 35, 63, 0.10);
+    transform: translateY(-2px);
+}
+
+.bouton-navigation .icone {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.bouton-navigation .categorie {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--couleur-texte-doux);
+    font-size: 13px;
+}
+
+.bouton-navigation .titre {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.liste-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.liste-services article {
+    padding: 16px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.liste-services h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.liste-services p {
+    margin: 0;
+    color: var(--couleur-texte-doux);
+    font-size: 14px;
+}
+
+/* ---------- Petits écrans (téléphones) ---------- */
+
+@media (max-width: 800px) {
+    .liste-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 @media (max-width: 600px) {
     header {
-        padding: 25px 15px;
+        padding: 22px 15px 14px;
     }
 
     header h1 {
-        font-size: 27px;
+        font-size: 26px;
     }
 
     main {
@@ -182,294 +560,9 @@ footer {
         padding: 18px;
     }
 
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-}
-
-
-/* Centrer les titres des sections */
-.titre-centre {
-    text-align: center;
-}
-
-section h2 {
-    text-align: center;
-}
-
-
-/* Style du lien Retour à l'accueil */
-
-.button-link {
-    display: inline-block;
-    padding: 8px 14px;
-    background-color: var(--couleur-prune);
-    color: var(--couleur-blanc);
-    text-decoration: none;
-    border-radius: 4px;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-}
-
-.button-link:hover {
-    background-color: var(--couleur-prune-fonce);
-}
-
-
-.button-link:hover {
-    background-color: #51266d;
-}
-
-
-/* Ajuster la taille de la photo d'accueil */
-.hero-image img {
-    display: block;
-    width: 100%;
-    max-width: 700px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 0 auto;
-}
-
-
-/* Corriger le débordement du tableau des mesures */
-#zone-fiches {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-#zone-fiches table {
-    width: 100%;
-    table-layout: auto;
-    border-collapse: collapse;
-}
-
-#zone-fiches th,
-#zone-fiches td {
-    padding: 10px 8px;
-    overflow-wrap: break-word;
-}
-
-/* Garder les actions lisibles */
-#zone-fiches td:last-child {
-    min-width: 130px;
-}
-
-#zone-fiches td:last-child .button-link {
-    display: inline-block;
-    margin-bottom: 8px;
-}
-
-
-/* Affichage de la liste des commandes */
-#zone-commandes {
-    display: none;
-}
-
-.commandes-entete {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.commandes-entete h2 {
-    margin-bottom: 0;
-}
-
-
-/* Harmonisation de la page des paiements */
-
-.paiements-page {
-    max-width: 1100px;
-}
-
-.paiements-page > h1 {
-    color: #51266d;
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.paiements-page section {
-    border-top: 4px solid #6c3483;
-}
-
-.paiements-page form {
-    max-width: 100%;
-}
-
-.paiements-page button {
-    width: 100%;
-    margin-top: 24px;
-}
-
-.paiements-page .message-succes {
-    padding: 12px 16px;
-    background: #e8f6ec;
-    color: #216e39;
-    border-left: 4px solid #2e8b57;
-    border-radius: 8px;
-}
-
-.paiements-page .message-erreur {
-    padding: 12px 16px;
-    background: #fdecec;
-    color: #a12626;
-    border-left: 4px solid #c0392b;
-    border-radius: 8px;
-}
-
-.paiements-tableau {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.paiements-tableau table {
-    min-width: 650px;
-}
-
-.paiements-page .retour-accueil {
-    text-align: center;
-    margin: 25px 0;
-}
-
-@media (max-width: 600px) {
-    .paiements-page > h1 {
-        font-size: 26px;
-    }
-
-    .paiements-page section {
-        padding: 18px;
-    }
-}
-
-/* Respecter l'attribut hidden pour l'historique des paiements */
-.paiements-page #zone-historique-paiements[hidden] {
-    display: none !important;
-}
-
-
-/* Centrer les paragraphes de la page d'accueil */
-.hero p,
-.services p,
-.fonctionnalites p,
-main > section > p {
-    text-align: center;
-}
-
-
-/* Cartes de navigation HoronCouture */
-
-.bouton-navigation {
-    display: block;
-    padding: 14px;
-    background: #FFFFFF;
-    border: 1px solid #E5D9DF;
-    border-radius: 14px;
-    color: #54233F;
-    text-decoration: none;
-    transition: border-color 0.3s ease,
-                box-shadow 0.3s ease,
-                transform 0.3s ease;
-}
-
-.bouton-navigation:hover {
-    border-color: #C49A42;
-    box-shadow: 0 4px 12px rgba(84, 35, 63, 0.10);
-    transform: translateY(-2px);
-}
-
-.bouton-navigation .icone {
-    display: block;
-    margin-bottom: 4px;
-    color: #54233F;
-    font-size: 18px;
-}
-
-.bouton-navigation .categorie {
-    display: block;
-    margin-bottom: 4px;
-    color: #6B5C65;
-    font-size: 13px;
-}
-
-.bouton-navigation .titre {
-    display: block;
-    color: #54233F;
-    font-size: 18px;
-    font-weight: 500;
-}
-
-/* Grille des fonctionnalités */
-.boutons-fonctionnalites {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 20px;
-}
-
-/* Cartes de navigation */
-.bouton-navigation {
-    display: block;
-    min-width: 0;
-    padding: 14px;
-    background: #FFFFFF;
-    border: 1px solid #E5D9DF;
-    border-radius: 14px;
-    color: #54233F;
-    text-decoration: none;
-    transition: border-color 0.3s ease,
-                box-shadow 0.3s ease,
-                transform 0.3s ease;
-}
-
-.bouton-navigation:hover {
-    border-color: #C49A42;
-    box-shadow: 0 4px 12px rgba(84, 35, 63, 0.10);
-    transform: translateY(-2px);
-}
-
-.bouton-navigation .icone {
-    display: block;
-    margin-bottom: 4px;
-    color: #54233F;
-    font-size: 18px;
-}
-
-.bouton-navigation .categorie {
-    display: block;
-    margin-bottom: 4px;
-    color: #6B5C65;
-    font-size: 13px;
-}
-
-.bouton-navigation .titre {
-    display: block;
-    color: #54233F;
-    font-size: 18px;
-    font-weight: 500;
-}
-
-/* Adaptation aux téléphones */
-@media (max-width: 600px) {
-    .boutons-fonctionnalites {
+    .boutons-fonctionnalites,
+    .liste-services,
+    .resume {
         grid-template-columns: 1fr;
     }
-}
-
-/* Message de confirmation des formulaires */
-.message-succes {
-    margin-top: 20px;
-    margin-bottom: 0;
-    padding: 12px 16px;
-    background: #F0F7F0;
-    color: #28643B;
-    border-left: 4px solid #438653;
-    border-radius: 8px;
-    font-weight: 600;
 }

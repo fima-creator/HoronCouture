@@ -1,5 +1,3 @@
-
-
 package ml.horoncouture.repository;
 
 import ml.horoncouture.model.Paiement;
@@ -9,6 +7,6 @@ import java.util.List;
 
 public interface PaiementRepository extends JpaRepository<Paiement, Long> {
 
-    List<Paiement> findByCommandeId(Long commandeId);
-
+    /** Les paiements les plus récents en premier. */
+    List<Paiement> findAllByOrderByIdDesc();
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problème - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments :: entete('Oups, un problème', 'Cette page ne peut pas être affichée')}"></header>
+
+    <main>
+        <section>
+            <h2>Page introuvable ou erreur</h2>
+
+            <p class="message-erreur" th:if="${message}" th:text="${message}"></p>
+
+            <p th:unless="${message}">
+                Quelque chose ne s'est pas passé comme prévu.
+                Revenez à l'accueil et essayez de nouveau.
+            </p>
+
+            <p class="code-erreur" th:if="${status}">
+                Code : <span th:text="${status}">404</span>
+            </p>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/}">&larr; Retour à l'accueil</a>
+        </p>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
+
+</body>
+</html>

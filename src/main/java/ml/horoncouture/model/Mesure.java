@@ -1,5 +1,5 @@
 
-package ml.horoncouture;
+package ml.horoncouture.model;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;

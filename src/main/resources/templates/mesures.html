@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -8,83 +7,82 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<main>
-    <header>
-        <h1>HoronCouture</h1>
-        <p>Gestion de votre atelier de couture</p>
-    </header>
 
-    <section>
-        <h2>Gestion des mensurations</h2>
+    <header th:replace="~{fragments :: entete('Gestion des mensurations', 'Les mesures de vos clients, toujours sous la main')}"></header>
 
-        <p>
-            <a class="button-link" th:href="@{/mesures/nouvelle}">
-                + Nouvelle fiche de mensurations
-            </a>
+    <main>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <section>
+            <h2>Fiches de mensurations</h2>
+
+            <p>
+                <a class="button-link" th:href="@{/mesures/nouvelle}">
+                    + Nouvelle fiche de mensurations
+                </a>
+            </p>
+
+            <p class="aide" th:if="${#lists.isEmpty(mesures)}">
+                Aucune fiche de mensurations enregistrée pour le moment.
+            </p>
+
+            <div class="table-defilante" th:unless="${#lists.isEmpty(mesures)}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Téléphone</th>
+                            <th>Sexe</th>
+                            <th>Vêtement</th>
+                            <th>Mensurations</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="mesure : ${mesures}">
+                            <td th:text="${mesure.client?.nom}"></td>
+                            <td th:text="${mesure.client?.telephone}"></td>
+                            <td th:text="${mesure.sexe}"></td>
+                            <td th:text="${mesure.typeVetement}"></td>
+
+                            <td>
+                                <ul class="liste-mesures">
+                                    <li th:each="valeur : ${mesure.valeurs}">
+                                        <span th:text="${valeur.nomMesure}"></span> :
+                                        <span th:text="${valeur.valeurCm}"></span> cm
+                                    </li>
+                                </ul>
+                            </td>
+
+                            <td th:text="${@fmt.date(mesure.dateMesure)}"></td>
+
+                            <td class="actions">
+                                <a class="button-link petit bouton-secondaire"
+                                   th:href="@{/mesures/modifier/{id}(id=${mesure.id})}">
+                                    Modifier
+                                </a>
+
+                                <form th:action="@{/mesures/supprimer/{id}(id=${mesure.id})}"
+                                      method="post"
+                                      class="formulaire-ligne"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette fiche de mensurations ?');">
+                                    <button type="submit" class="bouton-danger petit">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/}">&larr; Retour à l'accueil</a>
         </p>
+    </main>
 
-        <div th:if="${#lists.isEmpty(mesures)}">
-            <p>Aucune fiche de mensurations enregistrée pour le moment.</p>
-        </div>
+    <footer th:replace="~{fragments :: pied}"></footer>
 
-        <div th:unless="${#lists.isEmpty(mesures)}">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Client</th>
-                        <th>Téléphone</th>
-                        <th>Sexe</th>
-                        <th>Vêtement</th>
-                        <th>Mensurations</th>
-                        <th>Date</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="mesure : ${mesures}">
-                        <td th:text="${mesure.client.nom}"></td>
-                        <td th:text="${mesure.client.telephone}"></td>
-                        <td th:text="${mesure.sexe}"></td>
-                        <td th:text="${mesure.typeVetement}"></td>
-
-                        <td>
-                            <ul>
-                                <li th:each="valeur : ${mesure.valeurs}">
-                                    <span th:text="${valeur.nomMesure}"></span>
-                                    :
-                                    <span th:text="${valeur.valeurCm}"></span>
-                                    cm
-                                </li>
-                            </ul>
-                        </td>
-
-                        <td th:text="${mesure.dateMesure}"></td>
-
-                        <td>
-                            <a class="button-link"
-                               th:href="@{/mesures/modifier/{id}(id=${mesure.id})}">
-                                Modifier
-                            </a>
-
-                            <form
-                                th:action="@{/mesures/supprimer/{id}(id=${mesure.id})}"
-                                method="post"
-                                style="display: inline;"
-                                onsubmit="return confirm('Voulez-vous vraiment supprimer cette fiche de mensurations ?');">
-                                <button type="submit">Supprimer</button>
-                            </form>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p>
-            <a class="button-link" th:href="@{/}">
-                Retour à l'accueil
-            </a>
-        </p>
-    </section>
-</main>
 </body>
 </html>

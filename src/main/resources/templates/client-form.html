@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier un client - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments :: entete('Modifier un client', 'Corrigez les informations du client')}"></header>
+
+    <main>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <section>
+            <h2>Informations du client</h2>
+
+            <form th:action="@{/clients/{id}/modifier(id=${client.id})}" method="post">
+                <label for="nom">Nom complet :</label>
+                <input type="text" id="nom" name="nom" maxlength="100"
+                       th:value="${client.nom}" required>
+
+                <label for="telephone">Numéro de téléphone :</label>
+                <input type="tel" id="telephone" name="telephone" maxlength="30"
+                       th:value="${client.telephone}" required>
+
+                <label for="adresse">Adresse (facultatif) :</label>
+                <input type="text" id="adresse" name="adresse" maxlength="200"
+                       th:value="${client.adresse}">
+
+                <button type="submit">Enregistrer les modifications</button>
+            </form>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/clients/{id}(id=${client.id})}">&larr; Retour à la fiche du client</a>
+        </p>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
+
+</body>
+</html>

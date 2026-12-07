@@ -8,69 +8,67 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<main>
-    <header>
-        <h1>HoronCouture</h1>
-        <p>Gestion de votre atelier de couture</p>
-    </header>
 
-    <section>
-        <h2>Enregistrer une fiche de mensurations</h2>
+    <header th:replace="~{fragments :: entete('Fiche de mensurations', 'Enregistrez les mesures de votre client')}"></header>
 
-        <form th:action="@{/mesures/enregistrer}"
-              th:object="${mesure}" method="post">
+    <main>
 
-            <input type="hidden" th:field="*{id}">
+        <div th:replace="~{fragments :: messages}"></div>
 
-            <label for="clientId">Client</label>
-            <select id="clientId" name="clientId" required>
-                <option value="">-- Choisir un client --</option>
-                <option th:each="client : ${clients}"
-                        th:value="${client.id}"
-                        th:text="${client.nom}"
-                        th:selected="${mesure.client != null and mesure.client.id == client.id}">
-                </option>
-            </select>
+        <section>
+            <h2>Enregistrer une fiche de mensurations</h2>
 
-            <label for="sexe">Catalogue de mensurations</label>
-            <select id="sexe" th:field="*{sexe}" required>
-                <option value="">-- Choisir --</option>
-                <option value="Homme">Homme</option>
-                <option value="Femme">Femme</option>
-            </select>
+            <form th:action="@{/mesures/enregistrer}"
+                  th:object="${mesure}" method="post">
 
-            <label for="typeVetement">Type de vêtement</label>
-            <input type="text" id="typeVetement"
-                   th:field="*{typeVetement}" required>
+                <!-- Numéro de la fiche quand on la modifie -->
+                <input type="hidden" name="id" th:if="${mesureId != null}" th:value="${mesureId}">
 
-            <h3>Mensurations (cm)</h3>
+                <label for="clientId">Client</label>
+                <select id="clientId" name="clientId" required>
+                    <option value="">-- Choisir un client --</option>
+                    <option th:each="client : ${clients}"
+                            th:value="${client.id}"
+                            th:text="${client.nom}"
+                            th:selected="${clientIdChoisi != null and clientIdChoisi == client.id}">
+                    </option>
+                </select>
 
-            <!-- Valeurs existantes de la fiche -->
-            <div id="valeurs-existantes" hidden>
-                <span th:each="valeur : ${mesure.valeurs}"
-                      th:attr="data-nom=${valeur.nomMesure},
-                               data-valeur=${valeur.valeurCm}">
-                </span>
-            </div>
+                <label for="sexe">Catalogue de mensurations</label>
+                <select id="sexe" th:field="*{sexe}" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Homme">Homme</option>
+                    <option value="Femme">Femme</option>
+                </select>
 
-            <div id="champs-mensurations">
-                <p>Choisissez Homme ou Femme pour afficher les mensurations.</p>
-            </div>
+                <label for="typeVetement">Type de vêtement</label>
+                <input type="text" id="typeVetement"
+                       th:field="*{typeVetement}" required>
 
-            <p th:if="${message}"
-               th:text="${message}"
-               class="message-succes"></p>
+                <h3>Mensurations (cm)</h3>
 
-            <button type="submit">Enregistrer les mensurations</button>
-        </form>
+                <!-- Valeurs existantes de la fiche (lues par le script plus bas) -->
+                <div id="valeurs-existantes" hidden>
+                    <span th:each="valeur : ${mesure.valeurs}"
+                          th:attr="data-nom=${valeur.nomMesure},
+                                   data-valeur=${valeur.valeurCm}">
+                    </span>
+                </div>
 
-        <p>
-            <a class="button-link" th:href="@{/mesures}">
-                Retour à la liste des mesures
-            </a>
+                <div id="champs-mensurations">
+                    <p>Choisissez Homme ou Femme pour afficher les mensurations.</p>
+                </div>
+
+                <button type="submit">Enregistrer les mensurations</button>
+            </form>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/mesures}">&larr; Retour à la liste des mesures</a>
         </p>
-    </section>
-</main>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
 
 <script>
     const catalogues = {
@@ -161,5 +159,6 @@
     sexe.addEventListener("change", afficherMensurations);
     afficherMensurations();
 </script>
+
 </body>
 </html>

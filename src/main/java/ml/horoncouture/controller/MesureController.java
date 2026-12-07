@@ -1,11 +1,12 @@
 
 package ml.horoncouture.controller;
 
-import ml.horoncouture.Client;
-import ml.horoncouture.Mesure;
-import ml.horoncouture.MesureValeur;
+import ml.horoncouture.model.Client;
+import ml.horoncouture.model.Mesure;
+import ml.horoncouture.model.MesureValeur;
 import ml.horoncouture.repository.ClientRepository;
 import ml.horoncouture.repository.MesureRepository;
+import ml.horoncouture.service.IntrouvableException;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
@@ -81,10 +82,19 @@ public class MesureController {
         return List.of();
     }
 
-    private void preparerFormulaire(Model model) {
-        model.addAttribute("clients", clientRepository.findAll());
+    /**
+     * Prépare le formulaire.
+     * mesureId : le numéro de la fiche quand on la modifie (sinon null).
+     * clientIdChoisi : le client à garder sélectionné dans la liste.
+     * Ces deux valeurs sont gardées ici (et pas dans la fiche) pour ne pas
+     * les perdre quand le formulaire est affiché de nouveau après une erreur.
+     */
+    private void preparerFormulaire(Model model, Long mesureId, Long clientIdChoisi) {
+        model.addAttribute("clients", clientRepository.findAllByOrderByNomAsc());
         model.addAttribute("catalogueHomme", CATALOGUE_HOMME);
         model.addAttribute("catalogueFemme", CATALOGUE_FEMME);
+        model.addAttribute("mesureId", mesureId);
+        model.addAttribute("clientIdChoisi", clientIdChoisi);
     }
 
     @GetMapping("/mesures")
@@ -96,10 +106,12 @@ public class MesureController {
     }
 
     @GetMapping("/mesures/nouvelle")
-    public String nouvelleMesure(Model model) {
+    public String nouvelleMesure(
+            @RequestParam(value = "clientId", required = false) Long clientId,
+            Model model) {
 
         model.addAttribute("mesure", new Mesure());
-        preparerFormulaire(model);
+        preparerFormulaire(model, null, clientId);
 
         return "mesure-form";
     }
@@ -117,7 +129,7 @@ public class MesureController {
 
         if (clientTrouve.isEmpty()) {
             return afficherErreur(
-                model, mesure, "Le client sélectionné est introuvable."
+                model, mesure, id, clientId, "Le client sélectionné est introuvable."
             );
         }
 
@@ -125,14 +137,14 @@ public class MesureController {
 
         if (catalogue.isEmpty()) {
             return afficherErreur(
-                model, mesure, "Veuillez choisir Homme ou Femme."
+                model, mesure, id, clientId, "Veuillez choisir Homme ou Femme."
             );
         }
 
         if (mesure.getTypeVetement() == null
                 || mesure.getTypeVetement().isBlank()) {
             return afficherErreur(
-                model, mesure, "Veuillez préciser le type de vêtement."
+                model, mesure, id, clientId, "Veuillez préciser le type de vêtement."
             );
         }
 
@@ -141,7 +153,7 @@ public class MesureController {
         if (valeursRecues == null
                 || valeursRecues.size() != catalogue.size()) {
             return afficherErreur(
-                model, mesure,
+                model, mesure, id, clientId,
                 "Le formulaire doit contenir toutes les mensurations du catalogue."
             );
         }
@@ -155,7 +167,7 @@ public class MesureController {
                     || valeur.getNomMesure() == null
                     || !catalogue.contains(valeur.getNomMesure())) {
                 return afficherErreur(
-                    model, mesure,
+                    model, mesure, id, clientId,
                     "Une mensuration ne correspond pas au catalogue autorisé."
                 );
             }
@@ -165,7 +177,7 @@ public class MesureController {
 
             if (!nomsRecus.add(nom)) {
                 return afficherErreur(
-                    model, mesure,
+                    model, mesure, id, clientId,
                     "Une mensuration est présente plusieurs fois."
                 );
             }
@@ -174,7 +186,7 @@ public class MesureController {
                     || !Double.isFinite(nombre)
                     || nombre < 0) {
                 return afficherErreur(
-                    model, mesure,
+                    model, mesure, id, clientId,
                     "Toutes les mensurations doivent avoir une valeur positive ou nulle."
                 );
             }
@@ -184,7 +196,7 @@ public class MesureController {
 
         if (!nomsRecus.equals(new HashSet<>(catalogue))) {
             return afficherErreur(
-                model, mesure,
+                model, mesure, id, clientId,
                 "Certaines mensurations du catalogue sont manquantes."
             );
         }
@@ -198,7 +210,8 @@ public class MesureController {
 
             if (existanteTrouvee.isEmpty()) {
                 return afficherErreur(
-                    model, mesure, "La fiche à modifier est introuvable."
+                    model, mesure, id, clientId,
+                    "La fiche à modifier est introuvable."
                 );
             }
 
@@ -240,11 +253,11 @@ public class MesureController {
     }
 
     private String afficherErreur(
-            Model model, Mesure mesure, String message) {
+            Model model, Mesure mesure, Long id, Long clientId, String message) {
 
         model.addAttribute("mesure", mesure);
-        preparerFormulaire(model);
-        model.addAttribute("message", message);
+        preparerFormulaire(model, id, clientId);
+        model.addAttribute("erreur", message);
 
         return "mesure-form";
     }
@@ -255,10 +268,14 @@ public class MesureController {
 
         Mesure mesure = mesureRepository.findById(id)
                 .orElseThrow(() ->
-                    new IllegalArgumentException("Fiche introuvable"));
+                    new IntrouvableException("Cette fiche de mensurations n'existe pas."));
+
+        Long clientId = mesure.getClient() == null
+                ? null
+                : mesure.getClient().getId();
 
         model.addAttribute("mesure", mesure);
-        preparerFormulaire(model);
+        preparerFormulaire(model, mesure.getId(), clientId);
 
         return "mesure-form";
     }
@@ -268,7 +285,7 @@ public class MesureController {
 
         Mesure mesure = mesureRepository.findById(id)
                 .orElseThrow(() ->
-                    new IllegalArgumentException("Fiche introuvable"));
+                    new IntrouvableException("Cette fiche de mensurations n'existe pas."));
 
         mesureRepository.delete(mesure);
 

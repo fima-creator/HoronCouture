@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier une commande - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments :: entete('Modifier une commande', 'Corrigez les informations de la commande')}"></header>
+
+    <main>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <section>
+            <h2 th:text="'Commande n° ' + ${commande.id}">Commande</h2>
+
+            <p class="info-client">
+                Déjà payé :
+                <strong th:text="${@fmt.fcfa(commande.totalPaye)}">0 FCFA</strong>
+                (le nouveau prix ne peut pas être plus petit)
+            </p>
+
+            <form th:action="@{/commandes/{id}/modifier(id=${commande.id})}" method="post">
+
+                <label for="clientId">Client :</label>
+                <select id="clientId" name="clientId" required>
+                    <option th:each="client : ${clients}"
+                            th:value="${client.id}"
+                            th:text="${client.nom + ' - ' + client.telephone}"
+                            th:selected="${client.id == commande.client.id}">
+                    </option>
+                </select>
+
+                <label for="typeVetement">Type de vêtement :</label>
+                <input type="text" id="typeVetement" name="typeVetement" maxlength="100"
+                       th:value="${commande.typeVetement}" required>
+
+                <label for="prix">Prix (FCFA) :</label>
+                <input type="number" id="prix" name="prix" min="1" step="1"
+                       th:value="${commande.prix}" required>
+
+                <label for="dateCommande">Date de commande :</label>
+                <input type="date" id="dateCommande" name="dateCommande"
+                       th:value="${commande.dateCommande}" required>
+
+                <label for="dateLivraison">Date de livraison :</label>
+                <input type="date" id="dateLivraison" name="dateLivraison"
+                       th:value="${commande.dateLivraison}" required>
+
+                <label for="notes">Notes (facultatif) :</label>
+                <textarea id="notes" name="notes" rows="2" maxlength="500"
+                          th:text="${commande.notes}"></textarea>
+
+                <button type="submit">Enregistrer les modifications</button>
+            </form>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/commandes}">&larr; Retour aux commandes</a>
+        </p>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
+
+</body>
+</html>

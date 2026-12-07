@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche client - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments :: entete('Fiche du client', 'Tout sur ce client : mesures, commandes et paiements')}"></header>
+
+    <main>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <section>
+            <h2 th:text="${client.nom}">Nom du client</h2>
+
+            <p class="info-client">
+                <strong>Téléphone :</strong> <span th:text="${client.telephone}">70 00 00 00</span><br>
+                <strong>Adresse :</strong>
+                <span th:text="${client.adresse != null ? client.adresse : 'Non renseignée'}">Bamako</span>
+            </p>
+
+            <div class="actions actions-centre">
+                <a class="button-link bouton-secondaire" th:href="@{/clients/{id}/modifier(id=${client.id})}">Modifier le client</a>
+                <a class="button-link" th:href="@{/mesures/nouvelle(clientId=${client.id})}">+ Nouvelle fiche de mesures</a>
+                <a class="button-link" th:href="@{/commandes(clientId=${client.id})}">+ Nouvelle commande</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Situation d'argent</h2>
+
+            <div class="resume">
+                <div class="carte-resume">
+                    <span class="valeur" th:text="${@fmt.fcfa(totalCommande)}">0 FCFA</span>
+                    <span class="titre-carte">Total des commandes</span>
+                </div>
+                <div class="carte-resume">
+                    <span class="valeur" th:text="${@fmt.fcfa(totalPaye)}">0 FCFA</span>
+                    <span class="titre-carte">Déjà payé</span>
+                </div>
+                <div class="carte-resume" th:classappend="${resteAPayer > 0} ? 'carte-alerte'">
+                    <span class="valeur" th:text="${@fmt.fcfa(resteAPayer)}">0 FCFA</span>
+                    <span class="titre-carte">Reste à payer</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Fiches de mesures</h2>
+
+            <div class="table-defilante">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Catalogue</th>
+                            <th>Vêtement</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="mesure : ${mesures}">
+                            <td th:text="${@fmt.date(mesure.dateMesure)}"></td>
+                            <td th:text="${mesure.sexe}"></td>
+                            <td th:text="${mesure.typeVetement}"></td>
+                            <td class="actions">
+                                <a class="button-link petit bouton-secondaire"
+                                   th:href="@{/mesures/modifier/{id}(id=${mesure.id})}">Modifier</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(mesures)}">
+                            <td colspan="4">Aucune fiche de mesures pour ce client.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Commandes</h2>
+
+            <div class="table-defilante">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Vêtement</th>
+                            <th>Prix</th>
+                            <th>Payé</th>
+                            <th>Reste</th>
+                            <th>Livraison</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="commande : ${commandes}">
+                            <td th:text="${commande.id}"></td>
+                            <td th:text="${commande.typeVetement}"></td>
+                            <td class="montant" th:text="${@fmt.fcfa(commande.prix)}"></td>
+                            <td class="montant" th:text="${@fmt.fcfa(commande.totalPaye)}"></td>
+                            <td class="montant" th:text="${@fmt.fcfa(commande.resteAPayer)}"></td>
+                            <td th:text="${@fmt.date(commande.dateLivraison)}"></td>
+                            <td th:text="${commande.statut.libelle}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(commandes)}">
+                            <td colspan="7">Aucune commande pour ce client.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/clients}">&larr; Retour à la liste des clients</a>
+        </p>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
+
+</body>
+</html>

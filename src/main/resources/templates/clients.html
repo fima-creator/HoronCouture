@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des clients - HoronCouture</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header th:replace="~{fragments :: entete('Gestion des clients', 'Gérez les clients de votre atelier')}"></header>
+
+    <main>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <section>
+            <h2>Ajouter un client</h2>
+
+            <form th:action="@{/clients/ajouter}" method="post">
+                <label for="nom">Nom complet :</label>
+                <input type="text" id="nom" name="nom" maxlength="100"
+                       placeholder="Exemple : Amadou Traoré" required>
+
+                <label for="telephone">Numéro de téléphone :</label>
+                <input type="tel" id="telephone" name="telephone" maxlength="30"
+                       placeholder="Exemple : 70 00 00 00" required>
+
+                <label for="adresse">Adresse (facultatif) :</label>
+                <input type="text" id="adresse" name="adresse" maxlength="200"
+                       placeholder="Exemple : Bamako, Hamdallaye">
+
+                <button type="submit">Ajouter le client</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Liste des clients</h2>
+
+            <form class="recherche" th:action="@{/clients}" method="get">
+                <input type="search" name="q" th:value="${q}"
+                       placeholder="Chercher par nom ou par téléphone"
+                       aria-label="Chercher un client">
+                <button type="submit">Chercher</button>
+                <a class="button-link bouton-secondaire" th:if="${q != ''}" th:href="@{/clients}">Voir tous</a>
+            </form>
+
+            <p class="compteur" th:text="${#lists.size(clients)} + ' client(s)'">0 client(s)</p>
+
+            <div class="table-defilante">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom complet</th>
+                            <th>Téléphone</th>
+                            <th>Adresse</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="client : ${clients}">
+                            <td th:text="${client.nom}">Nom du client</td>
+                            <td th:text="${client.telephone}">Téléphone</td>
+                            <td th:text="${client.adresse}">Adresse</td>
+                            <td class="actions">
+                                <a class="button-link petit" th:href="@{/clients/{id}(id=${client.id})}">Voir la fiche</a>
+                                <a class="button-link petit bouton-secondaire" th:href="@{/clients/{id}/modifier(id=${client.id})}">Modifier</a>
+                                <form th:action="@{/clients/{id}/supprimer(id=${client.id})}" method="post"
+                                      class="formulaire-ligne"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce client ?');">
+                                    <button type="submit" class="bouton-danger petit">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(clients)}">
+                            <td colspan="4">Aucun client trouvé.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="retour-accueil">
+            <a class="button-link" th:href="@{/}">&larr; Retour à l'accueil</a>
+        </p>
+    </main>
+
+    <footer th:replace="~{fragments :: pied}"></footer>
+
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -9,18 +8,14 @@
 </head>
 <body>
 
-    <header class="entete-paiements">
-    <h1>Gestion des paiements</h1>
-    <p>Suivez les règlements et les paiements des commandes</p>
-</header>
+    <header th:replace="~{fragments :: entete('Gestion des paiements', 'Suivez les règlements et le reste à payer des commandes')}"></header>
 
-<main class="container paiements-page">
+    <main>
 
-<p class="message-erreur"
-   th:if="${erreur}"
-   th:text="${erreur}"></p>
+        <div th:replace="~{fragments :: messages}"></div>
 
         <section>
+            <h2>Enregistrer un paiement</h2>
 
             <form th:action="@{/paiements/ajouter}" method="post">
 
@@ -29,109 +24,113 @@
                     <option value="">-- Choisir une commande --</option>
                     <option th:each="commande : ${commandes}"
                             th:value="${commande.id}"
-                            th:text="${commande.nomClient + ' - ' + commande.typeVetement + ' - ' + commande.prix + ' FCFA'}">
+                            th:attr="data-reste=${commande.resteAPayer}"
+                            th:text="'N° ' + ${commande.id} + ' - ' + ${commande.client.nom} + ' - ' + ${commande.typeVetement} + ' - reste ' + ${@fmt.fcfa(commande.resteAPayer)}"
+                            th:selected="${commandeIdChoisie != null and commandeIdChoisie == commande.id}">
                     </option>
                 </select>
+                <p class="aide" th:if="${#lists.isEmpty(commandes)}">
+                    Aucune commande à payer pour le moment.
+                </p>
 
                 <label for="montant">Montant payé (FCFA) :</label>
-                <input type="number" id="montant" name="montant"
-                       min="1" step="1" required>
+                <input type="number" id="montant" name="montant" min="1" step="1" required>
 
                 <label for="datePaiement">Date du paiement :</label>
                 <input type="date" id="datePaiement" name="datePaiement"
-                       required>
+                       th:value="${aujourdhui}" th:max="${aujourdhui}" required>
 
                 <label for="modePaiement">Mode de paiement :</label>
                 <select id="modePaiement" name="modePaiement" required>
                     <option value="">-- Choisir un mode --</option>
-                    <option value="Espèces">Espèces</option>
+                    <option th:each="mode : ${modes}"
+                            th:value="${mode.name()}"
+                            th:text="${mode.libelle}">
+                    </option>
                 </select>
 
-                
-<p th:if="${message}"
-   th:text="${message}"
-   class="message-succes">
-</p>
+                <label for="reference">Numéro de transaction (facultatif) :</label>
+                <input type="text" id="reference" name="reference" maxlength="100"
+                       placeholder="Pour Orange Money ou Moov Money">
 
-<button type="submit">Ajouter le client</button>
-
+                <button type="submit">Enregistrer le paiement</button>
             </form>
         </section>
 
-        
-<section>
-    <div class="commandes-entete">
-        <h2>Historique des paiements</h2>
+        <section>
+            <h2>Historique des paiements</h2>
 
-        <button type="button"
-                id="boutonHistoriquePaiements"
-                aria-expanded="false"
-                aria-controls="zone-historique-paiements">
-            Afficher l'historique des paiements
-        </button>
-    </div>
-     <section>
-    <div class="paiements-tableau"
-         id="zone-historique-paiements"
-         hidden>
+            <p class="compteur" th:text="${#lists.size(paiements)} + ' paiement(s)'">0 paiement(s)</p>
 
+            <div class="table-defilante">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Commande</th>
+                            <th>Montant</th>
+                            <th>Mode</th>
+                            <th>N° de transaction</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Commande</th>
-                        <th>Montant (FCFA)</th>
-                        <th>Date</th>
-                        <th>Mode de paiement</th>
-                    </tr>
-                </thead>
+                    <tbody>
+                        <tr th:each="paiement : ${paiements}">
+                            <td th:text="${paiement.id}"></td>
+                            <td th:text="${@fmt.date(paiement.datePaiement)}"></td>
+                            <td th:text="${paiement.commande.client.nom}"></td>
+                            <td th:text="'N° ' + ${paiement.commande.id} + ' - ' + ${paiement.commande.typeVetement}"></td>
+                            <td class="montant" th:text="${@fmt.fcfa(paiement.montant)}"></td>
+                            <td th:text="${paiement.modePaiement.libelle}"></td>
+                            <td th:text="${paiement.reference}"></td>
+                            <td class="actions">
+                                <form th:action="@{/paiements/{id}/supprimer(id=${paiement.id})}" method="post"
+                                      class="formulaire-ligne"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce paiement ?');">
+                                    <button type="submit" class="bouton-danger petit">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
 
-                <tbody>
-                    <tr th:each="paiement : ${paiements}">
-                        <td th:text="${paiement.id}"></td>
-                        <td th:text="${paiement.commandeId}"></td>
-                        <td th:text="${paiement.montant}"></td>
-                        <td th:text="${paiement.datePaiement}"></td>
-                        <td th:text="${paiement.modePaiement}"></td>
-                    </tr>
-
-                    <tr th:if="${#lists.isEmpty(paiements)}">
-                        <td colspan="5">Aucun paiement enregistré.</td>
-                    </tr>
-                </tbody>
-            </table>
+                        <tr th:if="${#lists.isEmpty(paiements)}">
+                            <td colspan="8">Aucun paiement enregistré.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
         <p class="retour-accueil">
-    <a class="button-link" th:href="@{/}">Retour à l'accueil</a>
-</p>
+            <a class="button-link" th:href="@{/}">&larr; Retour à l'accueil</a>
+        </p>
     </main>
 
-    
-<script>
-    const boutonHistorique =
-        document.getElementById('boutonHistoriquePaiements');
+    <footer th:replace="~{fragments :: pied}"></footer>
 
-    const zoneHistorique =
-        document.getElementById('zone-historique-paiements');
+    <script>
+        // Quand on choisit une commande, le montant maximum devient le reste à payer.
+        const choixCommande = document.getElementById("commandeId");
+        const champMontant = document.getElementById("montant");
 
-    boutonHistorique.addEventListener('click', function () {
-        const historiqueVisible = !zoneHistorique.hidden;
+        function mettreAJourMaximum() {
+            const option = choixCommande.options[choixCommande.selectedIndex];
+            const reste = option ? option.dataset.reste : null;
 
-        zoneHistorique.hidden = historiqueVisible;
-        boutonHistorique.setAttribute(
-            'aria-expanded',
-            String(!historiqueVisible)
-        );
+            if (reste) {
+                champMontant.max = reste;
+                champMontant.placeholder = "Maximum : " + reste + " FCFA";
+            } else {
+                champMontant.removeAttribute("max");
+                champMontant.placeholder = "";
+            }
+        }
 
-        boutonHistorique.textContent = historiqueVisible
-            ? "Afficher l'historique des paiements"
-            : "Masquer l'historique des paiements";
-    });
-</script>
-
+        choixCommande.addEventListener("change", mettreAJourMaximum);
+        mettreAJourMaximum();
+    </script>
 
 </body>
 </html>

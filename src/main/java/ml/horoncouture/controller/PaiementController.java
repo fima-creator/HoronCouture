@@ -1,40 +1,40 @@
-/*package ml.horoncouture.controller;
-
-public class PaiementController {
-    
-}
-*/
 package ml.horoncouture.controller;
 
-import ml.horoncouture.model.Commande;
+import ml.horoncouture.model.ModePaiement;
 import ml.horoncouture.model.Paiement;
-import ml.horoncouture.repository.CommandeRepository;
-import ml.horoncouture.repository.PaiementRepository;
-
+import ml.horoncouture.service.PaiementService;
+import ml.horoncouture.service.RegleMetierException;
+import ml.horoncouture.util.Format;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
+
 @Controller
 public class PaiementController {
 
-    private final PaiementRepository paiementRepository;
-    private final CommandeRepository commandeRepository;
+    private final PaiementService paiementService;
 
-    public PaiementController(
-            PaiementRepository paiementRepository,
-            CommandeRepository commandeRepository) {
-        this.paiementRepository = paiementRepository;
-        this.commandeRepository = commandeRepository;
+    public PaiementController(PaiementService paiementService) {
+        this.paiementService = paiementService;
     }
 
     @GetMapping("/paiements")
-    public String gestionPaiements(Model model) {
-        model.addAttribute("paiements", paiementRepository.findAll());
-        model.addAttribute("commandes", commandeRepository.findAll());
+    public String gestionPaiements(
+            @RequestParam(value = "commandeId", required = false) Long commandeId,
+            Model model) {
+
+        model.addAttribute("commandes", paiementService.commandesAPayer());
+        model.addAttribute("paiements", paiementService.historique());
+        model.addAttribute("modes", ModePaiement.values());
+        model.addAttribute("commandeIdChoisie", commandeId);
+        model.addAttribute("aujourdhui", LocalDate.now());
 
         return "paiements";
     }
@@ -42,36 +42,41 @@ public class PaiementController {
     @PostMapping("/paiements/ajouter")
     public String ajouterPaiement(
             @RequestParam("commandeId") Long commandeId,
-            @RequestParam("montant") double montant,
-            @RequestParam("datePaiement") String datePaiement,
-            @RequestParam("modePaiement") String modePaiement,
+            @RequestParam("montant") long montant,
+            @RequestParam("datePaiement")
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate datePaiement,
+            @RequestParam("modePaiement") ModePaiement modePaiement,
+            @RequestParam(value = "reference", required = false) String reference,
             RedirectAttributes redirectAttributes) {
 
-        Commande commande = commandeRepository.findById(commandeId)
-                .orElse(null);
+        try {
+            Paiement paiement = paiementService.enregistrer(
+                    commandeId, montant, datePaiement, modePaiement, reference);
 
-        if (commande == null) {
-            redirectAttributes.addFlashAttribute(
-                    "erreur", "La commande sélectionnée n'existe pas.");
-            return "redirect:/paiements";
+            long reste = paiement.getCommande().getResteAPayer();
+
+            String texte = "Paiement de " + Format.fcfa(paiement.getMontant())
+                    + " enregistré. ";
+            texte += reste > 0
+                    ? "Reste à payer : " + Format.fcfa(reste) + "."
+                    : "La commande est payée en entier.";
+
+            redirectAttributes.addFlashAttribute("message", texte);
+
+        } catch (RegleMetierException e) {
+            redirectAttributes.addFlashAttribute("erreur", e.getMessage());
         }
 
-        if (montant <= 0) {
-            redirectAttributes.addFlashAttribute(
-                    "erreur", "Le montant doit être supérieur à zéro.");
-            return "redirect:/paiements";
-        }
+        return "redirect:/paiements";
+    }
 
-        Paiement paiement = new Paiement();
-        paiement.setCommandeId(commandeId);
-        paiement.setMontant(montant);
-        paiement.setDatePaiement(datePaiement);
-        paiement.setModePaiement(modePaiement);
+    @PostMapping("/paiements/{id}/supprimer")
+    public String supprimerPaiement(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
 
-        paiementRepository.save(paiement);
-
-        redirectAttributes.addFlashAttribute(
-                "message", "Le paiement a été enregistré avec succès.");
+        paiementService.supprimer(id);
+        redirectAttributes.addFlashAttribute("message", "Le paiement a été supprimé.");
 
         return "redirect:/paiements";
     }

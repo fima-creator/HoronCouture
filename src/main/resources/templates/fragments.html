@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Éléments communs - HoronCouture</title>
+</head>
+<body>
+
+    <!-- En-tête commun à toutes les pages : titre + menu -->
+    <header th:fragment="entete(titre, sousTitre)">
+        <h1 th:text="${titre}">Titre de la page</h1>
+        <p th:text="${sousTitre}">Sous-titre</p>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a th:href="@{/}">Accueil</a>
+            <a th:href="@{/clients}">Clients</a>
+            <a th:href="@{/mesures}">Mesures</a>
+            <a th:href="@{/commandes}">Commandes</a>
+            <a th:href="@{/paiements}">Paiements</a>
+        </nav>
+    </header>
+
+    <!-- Messages : succès (vert) et erreur (rouge) -->
+    <div th:fragment="messages">
+        <p class="message-succes" th:if="${message}" th:text="${message}"></p>
+        <p class="message-erreur" th:if="${erreur}" th:text="${erreur}"></p>
+    </div>
+
+    <!-- Bas de page commun -->
+    <footer th:fragment="pied">
+        <p>HoronCouture - Gestion simplifiée de votre atelier</p>
+    </footer>
+
+</body>
+</html>
